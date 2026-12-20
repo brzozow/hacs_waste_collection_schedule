@@ -11,16 +11,17 @@ waste_collection_schedule:
       args:
         street_name: Street (Ulica)
         building_number: Number (Numer)
-        
 ```
 
 ### Configuration Variables
 
 **street_name**  
-*(String) (required)*	To obtain the street name, please visit <https://harmonogram.mpo.krakow.pl> 
+*(String) (required)*  
+Street name, or a distinctive part of it, as shown in the address search at <https://harmonogram.mpo.krakow.pl> (e.g. `Rytownicza` for "ul. Rytownicza").
 
 **building_number**  
-*(String) (required)*   To obtain the building number, please visit <https://harmonogram.mpo.krakow.pl> 
+*(String) (required)*  
+Building number as shown in the address search at <https://harmonogram.mpo.krakow.pl>, optionally followed by the property type shown next to the address (`DJ`, `DM`, `DB`, `DW`), e.g. `5` or `5 DJ`. The property type is only needed when the same street and number is listed more than once.
 
 ## Example
 
@@ -31,9 +32,20 @@ waste_collection_schedule:
       args:
         street_name: Romanowicza
         building_number: 1 DM
-        
 ```
 
 ## How to get the source argument
 
-You can check your parameters at <https://harmonogram.mpo.krakow.pl> and write them exactly like suggested on the web page.
+Search for your address at <https://harmonogram.mpo.krakow.pl>. Use the street name and the building number exactly as the search result shows them. If the result list contains the same street and number more than once, add the property type shown with your address to `building_number`.
+
+## Returned waste types
+
+Depending on the address, the source returns the following waste types:
+
+- `Zmieszane` (mixed waste)
+- `Bio` (organic waste)
+- `Papier` (paper)
+- `Tworzywa sztuczne` (plastics and metals)
+- `Szkło` (glass)
+- `Zielone` (garden waste)
+- `Odpady kuchenne (beczka)` (kitchen waste, barrel)
